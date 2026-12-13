@@ -1,0 +1,82 @@
+{
+  "beranda": {
+    "width": 1578,
+    "height": 987,
+    "highlight": {
+      "x": 0.1,
+      "y": 68.16,
+      "w": 99.81,
+      "h": 6.84
+    }
+  },
+  "ringkasan": {
+    "width": 1392,
+    "height": 870,
+    "highlight": {
+      "x": 0.86,
+      "y": 20.34,
+      "w": 98.28,
+      "h": 32.07
+    }
+  },
+  "alokasi": {
+    "width": 1392,
+    "height": 870,
+    "highlight": {
+      "x": 3.13,
+      "y": 60.69,
+      "w": 93.75,
+      "h": 30.69
+    }
+  },
+  "checklist": {
+    "width": 1392,
+    "height": 870,
+    "highlight": {
+      "x": 3.13,
+      "y": 30.26,
+      "w": 93.75,
+      "h": 40.65
+    }
+  },
+  "ssh": {
+    "width": 1392,
+    "height": 870,
+    "highlight": {
+      "x": 1.08,
+      "y": 33.19,
+      "w": 97.84,
+      "h": 31.72
+    }
+  },
+  "kendala": {
+    "width": 1392,
+    "height": 870,
+    "highlight": {
+      "x": 1.08,
+      "y": 5.65,
+      "w": 97.84,
+      "h": 66.64
+    }
+  },
+  "lipat": {
+    "width": 1392,
+    "height": 870,
+    "highlight": {
+      "x": 1.08,
+      "y": 9.14,
+      "w": 97.84,
+      "h": 43.79
+    }
+  },
+  "mobile": {
+    "width": 780,
+    "height": 1688,
+    "highlight": {
+      "x": 0,
+      "y": 95.73,
+      "w": 100,
+      "h": 4.27
+    }
+  }
+}

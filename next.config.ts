@@ -1,12 +1,14 @@
+// next.config.ts :
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export", // statis penuh: tanpa server, tanpa API route
+  poweredByHeader: false,
+  reactStrictMode: true,
+  images: { unoptimized: true }, // export statis tidak punya image optimizer; aset sudah diperkecil manual
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
