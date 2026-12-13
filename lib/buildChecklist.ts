@@ -23,7 +23,7 @@ export function buildChecklist(a: Allocation): readonly ChecklistStep[] {
     id: step.id,
     phase: step.phase,
     title: fillTemplate(step.title, t),
-    body: fillTemplate(step.body, t),
+    body: fillTemplate(a.turn === 1 && step.bodyFirstTurn ? step.bodyFirstTurn : step.body, t),
     params: (step.params ?? []).map((p) => ({
       label: p.label,
       value: fillTemplate(p.value, t),

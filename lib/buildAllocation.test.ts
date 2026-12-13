@@ -157,3 +157,31 @@ describe("buildChecklistPhases / groupAllocationsByNode", () => {
     ]);
   });
 });
+
+describe("langkah 2 (urutan giliran)", () => {
+  const body = async (id: "K05" | "K06" | "K12" | "K01" | "K09") => {
+    const { buildChecklist } = await import("@/lib/buildChecklist");
+    return buildChecklist(buildAllocation(id)).find((s) => s.id === "wait-slot")!.body;
+  };
+  it("giliran 1 tidak menunggu kelompok lain", async () => {
+    for (const id of ["K01", "K05", "K09"] as const) {
+      expect(await body(id)).toBe(
+        `Kelompok ${id} giliran pertama di node ${buildAllocation(id).node}. Kamu bisa mulai begitu praktikum dibuka.`,
+      );
+    }
+  });
+  it("K06 menunggu K05, K12 menunggu K11", async () => {
+    expect(await body("K06")).toBe(
+      "Kelompok K06 mendapat giliran 2 di node pve2. Mulai clone setelah kelompok sebelum kamu di node ini (K05) selesai, yaitu task clone-nya berstatus OK di panel Tasks.",
+    );
+    expect(await body("K12")).toBe(
+      "Kelompok K12 mendapat giliran 4 di node pve3. Mulai clone setelah kelompok sebelum kamu di node ini (K11) selesai, yaitu task clone-nya berstatus OK di panel Tasks.",
+    );
+  });
+  it("tidak ada lagi aturan 'pengampu menyatakan slot siap'", async () => {
+    const { buildChecklist } = await import("@/lib/buildChecklist");
+    for (const id of GROUP_IDS) {
+      expect(JSON.stringify(buildChecklist(buildAllocation(id)))).not.toMatch(/menyatakan slot/);
+    }
+  });
+});

@@ -25,7 +25,8 @@ export const STEPS: readonly StepTemplate[] = [
     id: "wait-slot",
     phase: "persiapan",
     title: "Tunggu slot giliran",
-    body: "Kelompok {{id}} mendapat giliran {{turn}} di node {{node}}. Mulai setelah pengampu menyatakan slot siap.",
+    body: "Kelompok {{id}} mendapat giliran {{turn}} di node {{node}}. Mulai clone setelah kelompok sebelum kamu di node ini ({{prevId}}) selesai, yaitu task clone-nya berstatus OK di panel Tasks.",
+    bodyFirstTurn: "Kelompok {{id}} giliran pertama di node {{node}}. Kamu bisa mulai begitu praktikum dibuka.",
   },
   {
     id: "full-clone",
@@ -124,7 +125,7 @@ export const SESSION_PHASES: readonly SessionPhase[] = [
 ];
 
 export const SESSION_NOTE =
-  "Satu kelompok aktif per node. Kelompok berikutnya mulai setelah task storage kelompok sebelumnya OK di Tasks dan pengampu menyatakan slot siap.";
+  "Satu kelompok aktif per node. Kelompok berikutnya mulai clone setelah task storage kelompok sebelumnya selesai (status OK di Tasks).";
 
 export const SSH_COMMAND_TEMPLATE =
   "ssh -i ~/.ssh/techops_lab -o IdentitiesOnly=yes {{user}}@IP_DHCP";

@@ -103,7 +103,7 @@ Contoh K05: pve2, giliran 1, pool techops-k05, 2105 techops-k05-tpl, 3105 techop
 Koreksi: rentang pve2 yang benar 185-188 (IP 192.168.2.189 tidak dialokasikan). IP ini hanya untuk VM utama 11xx, bukan 31xx.
 
 ### Waktu sesi
-Persiapan 10 menit, demo 15 menit, empat giliran praktik 60 menit (sekitar 15 menit/giliran), evaluasi 15 menit. Satu kelompok aktif per node; kelompok berikutnya mulai setelah task storage kelompok sebelumnya OK di Tasks dan pengampu menyatakan slot siap.
+Persiapan 10 menit, demo 15 menit, empat giliran praktik 60 menit (sekitar 15 menit/giliran), evaluasi 15 menit. Satu kelompok aktif per node; kelompok berikutnya mulai clone setelah task storage kelompok sebelumnya selesai (status OK di Tasks).
 
 ### Tab Cloud-Init pada VM 31NN
 | Kolom | Isi |
@@ -122,7 +122,7 @@ IP di Summary Proxmox bisa kosong (belum ada qemu-guest-agent), itu normal. Di l
 
 ### Langkah kerja (isi checklist, nilai disesuaikan kelompok)
 1. Login ke https://techops.ptms3.com dengan akun pribadi (realm pve). Pastikan template 900x node sendiri terlihat. Jika tidak: logout lalu login lagi.
-2. Tunggu pengampu menyatakan slot giliran siap.
+2. Giliran 1: mulai begitu praktikum dibuka. Giliran 2-4: mulai clone setelah kelompok sebelumnya di node yang sama selesai (task clone berstatus OK di panel Tasks).
 3. Full clone template 900x: Mode Full Clone, Target Storage local-lvm, VMID 21NN, nama techops-kNN-tpl, Resource Pool techops-kNN, target node = node template. Catat waktu mulai dan selesai dari panel Tasks.
 4. Pastikan 21NN stopped, lalu More -> Convert to template (hanya 21NN milik kelompok).
 5. Linked clone dari 21NN (bukan dari 900x): Mode Linked Clone, VMID 31NN, nama techops-kNN-ci, pool techops-kNN.
@@ -148,6 +148,7 @@ IP di Summary Proxmox bisa kosong (belum ada qemu-guest-agent), itu normal. Di l
 | Console hitam | Gunakan Console xterm.js (serial), tekan Enter |
 | Tidak dapat IP DHCP | Pastikan net0 vmbr0 dan IP Config DHCP, Regenerate Image, reboot; lapor pengampu jika tetap gagal |
 | SSH ditolak (publickey) | Pastikan user ops-kNN, key .pub yang benar, dan Regenerate Image sebelum Start pertama |
+| Belum tahu kapan giliran | Lihat panel Tasks di node kelompok sebelum kamu; mulai setelah task clone-nya OK |
 
 ## 6. Fitur V1 (scope)
 

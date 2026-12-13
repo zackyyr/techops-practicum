@@ -68,6 +68,8 @@ export interface StepTemplate {
   readonly phase: string;
   readonly title: string;
   readonly body: string;
+  /** Pengganti body untuk kelompok giliran 1 (tidak ada kelompok sebelumnya). */
+  readonly bodyFirstTurn?: string;
   readonly params?: readonly StepParamTemplate[];
   readonly command?: string;
 }

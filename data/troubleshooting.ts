@@ -25,4 +25,9 @@ export const TROUBLESHOOTING: readonly TroubleTemplate[] = [
     action:
       "Pastikan user {{user}}, key .pub yang benar, dan Regenerate Image dilakukan sebelum Start pertama.",
   },
+  {
+    symptom: "Belum tahu kapan giliran",
+    action:
+      "Lihat panel Tasks di node kelompok sebelum kamu; mulai setelah task clone-nya OK.",
+  },
 ];
